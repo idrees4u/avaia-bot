@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avaia Bot</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=6">
+  <link rel="stylesheet" href="/static/css/landing.css?v=6">
+  <script src="/static/js/landing.js?v=6" defer></script>
+</head>
+<body class="landing">
+  <header class="nav">
+    <a class="brand" href="/">Avaia <span class="accent">Bot &lt;/&gt;</span></a>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <a class="btn" href="/chat">Open chat</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-land">
+      <h1 id="greeting">Hey Anon!</h1>
+      <p class="sub">Ask anything. Get a clear answer.</p>
+
+      <form id="prompt-form" class="prompt-box">
+        <input id="prompt" type="text" placeholder="What's on your mind?" autocomplete="off" required>
+        <button type="submit" class="send" aria-label="Send">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+        </button>
+      </form>
+
+      <div class="chips">
+        <button class="suggestion" data-prompt="Explain how the internet works in simple terms.">Explain a concept</button>
+        <button class="suggestion" data-prompt="Help me understand a Python error message.">Debug Python</button>
+        <button class="suggestion" data-prompt="Write a short, professional email asking for a deadline extension.">Draft an email</button>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h3>Remembers context</h3>
+        <p>Follow-up questions work. It keeps the thread of the conversation.</p>
+      </div>
+      <div class="feature">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <h3>Saved history</h3>
+        <p>Every chat is stored in your browser, so you can come back to it.</p>
+      </div>
+      <div class="feature">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+        <h3>Readable answers</h3>
+        <p>Lists, bold text and code blocks are formatted properly.</p>
+      </div>
+      <div class="feature">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <h3>Light and dark</h3>
+        <p>Pick a theme. It remembers your choice.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
