@@ -1,4 +1,6 @@
 # chatbot
+This is a lightweight chatbot built using Gemini API
+you might as well encounter a lil bit late or slow response for the first time because the higher priority model(gemini-flash-3.8) is a thinking model,I set some fallback model too,incase the prioritized model didn't fail
 
 ## Getting started
 
