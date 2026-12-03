@@ -371,3 +371,193 @@ a.brand { color: inherit; text-decoration: none; }
 @media (min-width: 800px) {
   .menu-btn, .mobile-only { display: none; }
 }
+
+/* ---------- Button motion and theme icon transitions ---------- */
+.side-btn,
+.icon-btn,
+.btn {
+  transition:
+    transform 360ms cubic-bezier(.22, 1, .36, 1),
+    background-color 280ms ease,
+    color 280ms ease,
+    border-color 280ms ease,
+    box-shadow 360ms ease;
+}
+
+.side-btn:hover,
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px) scale(1.07);
+}
+
+.side-btn:active,
+.icon-btn:active,
+.btn:active {
+  transform: translateY(0) scale(.94);
+  transition-duration: 110ms;
+}
+
+#theme-toggle {
+  position: relative;
+}
+
+#theme-toggle > svg {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  display: block;
+  transform: translateY(-50%) scale(1);
+  transform-origin: center;
+  transition:
+    opacity 320ms ease,
+    transform 520ms cubic-bezier(.2, .85, .25, 1.35),
+    filter 320ms ease;
+}
+
+#theme-toggle .icon-moon {
+  opacity: 1;
+  visibility: visible;
+}
+
+#theme-toggle .icon-sun {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) rotate(-135deg) scale(.35);
+}
+
+:root[data-theme="dark"] #theme-toggle .icon-moon {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-50%) rotate(135deg) scale(.35);
+}
+
+:root[data-theme="dark"] #theme-toggle .icon-sun {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) rotate(0) scale(1);
+}
+
+#theme-toggle:hover > svg {
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+body.landing #theme-toggle {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+}
+
+body.landing #theme-toggle > svg {
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+body.landing #theme-toggle .icon-sun {
+  transform: translate(-50%, -50%) rotate(-135deg) scale(.35);
+}
+
+:root[data-theme="dark"] body.landing #theme-toggle .icon-moon {
+  transform: translate(-50%, -50%) rotate(135deg) scale(.35);
+}
+
+:root[data-theme="dark"] body.landing #theme-toggle .icon-sun {
+  transform: translate(-50%, -50%) rotate(0) scale(1);
+}
+
+/* Springy menu controls and a smoother mobile drawer. */
+.menu-btn svg,
+.mobile-only svg {
+  transition: transform 480ms cubic-bezier(.2, .9, .25, 1.25);
+}
+
+#open-side:hover svg,
+#close-side:hover svg {
+  transform: rotate(90deg) scale(1.08);
+}
+
+#open-side:active svg,
+#close-side:active svg {
+  transform: rotate(180deg) scale(.86);
+}
+
+@media (max-width: 799px) {
+  .sidebar {
+    transition: transform 460ms cubic-bezier(.22, 1, .36, 1);
+    will-change: transform;
+  }
+
+  .overlay.show {
+    animation: avaia-overlay-in 360ms ease both;
+  }
+}
+
+@keyframes avaia-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* A quick light sweep gives the landing CTA some life without restyling it. */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, .2) 48%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 720ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.btn:hover::after {
+  transform: translateX(120%);
+}
+
+/* Let the theme change feel smooth while preserving the existing palette. */
+body,
+.sidebar,
+.app,
+.topbar,
+.side-foot,
+.nav,
+.feature,
+.prompt-box {
+  transition:
+    background-color 340ms ease,
+    color 340ms ease,
+    border-color 340ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-btn,
+  .icon-btn,
+  .btn,
+  #theme-toggle > svg,
+  .menu-btn svg,
+  .mobile-only svg,
+  .sidebar,
+  body,
+  .app,
+  .topbar,
+  .side-foot,
+  .nav,
+  .feature,
+  .prompt-box,
+  .btn::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
