@@ -503,7 +503,7 @@ body.landing #theme-toggle .icon-sun {
 
 @media (max-width: 799px) {
   .sidebar {
-    transition: transform 1100ms cubic-bezier(.4, 0, .2, 1);
+    transition: transform 1800ms cubic-bezier(.4, 0, .2, 1);
     will-change: transform;
   }
 
@@ -517,8 +517,8 @@ body.landing #theme-toggle .icon-sun {
     visibility: hidden;
     pointer-events: none;
     transition:
-      opacity 900ms cubic-bezier(.4, 0, .2, 1),
-      visibility 0s linear 900ms;
+      opacity 1400ms cubic-bezier(.4, 0, .2, 1),
+      visibility 0s linear 1400ms;
   }
 
   .overlay.show {
@@ -526,7 +526,7 @@ body.landing #theme-toggle .icon-sun {
     visibility: visible;
     pointer-events: auto;
     transition:
-      opacity 900ms cubic-bezier(.4, 0, .2, 1),
+      opacity 1400ms cubic-bezier(.4, 0, .2, 1),
       visibility 0s;
   }
 }
