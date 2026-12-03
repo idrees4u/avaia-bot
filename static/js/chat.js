@@ -210,11 +210,17 @@ document.querySelectorAll(".suggestion").forEach((btn) => {
 function openSidebar() {
   sidebar.classList.add("open");
   overlay.classList.add("show");
+  openSide.classList.add("is-open");
+  openSide.setAttribute("aria-label", "Close menu");
+  openSide.setAttribute("aria-expanded", "true");
 }
 
 function closeSidebar() {
   sidebar.classList.remove("open");
   overlay.classList.remove("show");
+  openSide.classList.remove("is-open");
+  openSide.setAttribute("aria-label", "Open menu");
+  openSide.setAttribute("aria-expanded", "false");
 }
 
 openSide.addEventListener("click", openSidebar);
