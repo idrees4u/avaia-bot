@@ -10,7 +10,7 @@ Chat history and Follow up
 
 ## Getting started
 
-Open the project in PyBox and run `main.py`.
+Open the project in PyBox and run `app.py`.
 
 Dependencies are listed in `requirements.txt`:
 
