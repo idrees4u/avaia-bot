@@ -44,9 +44,25 @@ button { font: inherit; color: inherit; }
 
 .accent { color: var(--brand-accent); }
 
-/* Keep the inline bot mark visually centred with the brand text. */
+/* Fine-tune each bot mark independently to match its surrounding text. */
 .bot-mark {
   vertical-align: -0.15em;
+}
+
+/* Chat home heading: lift the icon slightly. */
+.hero h1 .bot-mark {
+  vertical-align: -0.05em;
+}
+
+/* JS-rendered chat header brand: lower the icon slightly. */
+.topbar .bot-mark {
+  vertical-align: -0.20em;
+}
+
+/* Sidebar and landing-page brands: lower the icon slightly. */
+.side-head .bot-mark,
+.nav .bot-mark {
+  vertical-align: -0.20em;
 }
 a.brand { color: inherit; text-decoration: none; }
 
