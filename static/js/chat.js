@@ -5,7 +5,7 @@ const PENDING_KEY = "avaia_pending";
 
 const ICON_TRASH =
   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>';
-const BRAND_HTML = 'Avaia <span class="accent">Bot &lt;/&gt;</span>';
+const BRAND_HTML = 'Avaia <span class="accent">Bot <svg class="bot-mark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></svg></span>';
 
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("overlay");
