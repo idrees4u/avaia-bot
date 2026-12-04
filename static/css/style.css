@@ -466,13 +466,13 @@ body.landing #theme-toggle .icon-sun {
   transform: translate(-50%, -50%) rotate(0) scale(1);
 }
 
-/* Soft, eased menu motion. The layout and visual styling stay unchanged. */
+/* Soft, eased menu motion. Only the menu icon and sidebar are animated. */
 #open-side svg path {
   transform-box: fill-box;
   transform-origin: center;
   transition:
-    transform 900ms cubic-bezier(.4, 0, .2, 1),
-    opacity 700ms ease;
+    transform 760ms cubic-bezier(.22, 1, .36, 1),
+    opacity 480ms ease;
 }
 
 #open-side.is-open svg path:nth-child(1) {
@@ -489,11 +489,11 @@ body.landing #theme-toggle .icon-sun {
 }
 
 #close-side svg {
-  transform: rotate(-70deg) scale(.82);
-  opacity: .55;
+  transform: rotate(-55deg) scale(.88);
+  opacity: .65;
   transition:
-    transform 900ms cubic-bezier(.4, 0, .2, 1),
-    opacity 700ms ease;
+    transform 760ms cubic-bezier(.22, 1, .36, 1),
+    opacity 480ms ease;
 }
 
 .sidebar.open #close-side svg {
@@ -503,7 +503,7 @@ body.landing #theme-toggle .icon-sun {
 
 @media (max-width: 799px) {
   .sidebar {
-    transition: transform 1800ms cubic-bezier(.4, 0, .2, 1);
+    transition: transform 1500ms cubic-bezier(.22, 1, .36, 1);
     will-change: transform;
   }
 
@@ -517,8 +517,8 @@ body.landing #theme-toggle .icon-sun {
     visibility: hidden;
     pointer-events: none;
     transition:
-      opacity 1400ms cubic-bezier(.4, 0, .2, 1),
-      visibility 0s linear 1400ms;
+      opacity 900ms ease,
+      visibility 0s linear 900ms;
   }
 
   .overlay.show {
@@ -526,7 +526,7 @@ body.landing #theme-toggle .icon-sun {
     visibility: visible;
     pointer-events: auto;
     transition:
-      opacity 1400ms cubic-bezier(.4, 0, .2, 1),
+      opacity 900ms ease,
       visibility 0s;
   }
 }
