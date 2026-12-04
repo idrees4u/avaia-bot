@@ -43,6 +43,11 @@ body {
 button { font: inherit; color: inherit; }
 
 .accent { color: var(--brand-accent); }
+
+/* Keep the inline bot mark visually centred with the brand text. */
+.bot-mark {
+  vertical-align: -0.15em;
+}
 a.brand { color: inherit; text-decoration: none; }
 
 .layout { display: flex; height: 100vh; height: 100dvh; }
