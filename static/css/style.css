@@ -46,7 +46,7 @@ button { font: inherit; color: inherit; }
 
 /* Keep the inline bot mark visually centred with the brand text. */
 .bot-mark {
-  vertical-align: -0.25em;
+  vertical-align: -0.15em;
 }
 a.brand { color: inherit; text-decoration: none; }
 
