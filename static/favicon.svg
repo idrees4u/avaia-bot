@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Avaia Bot: the Lucide bot mark from the site header, on the site's primary blue -->
+  <rect width="64" height="64" rx="14" fill="#1D4ED8"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 22V12H22"/>
+    <rect x="14" y="22" width="36" height="27" rx="5"/>
+    <path d="M6 36h5"/>
+    <path d="M53 36h5"/>
+    <path d="M24 33v5"/>
+    <path d="M40 33v5"/>
+  </g>
+</svg>
