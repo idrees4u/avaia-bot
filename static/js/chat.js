@@ -110,58 +110,134 @@ async function copyText(text) {
   }
 }
 
+/* ---------- long-press menu for bot replies ---------- */
+/* One shared menu, like the menu in a chat app: Reply / Copy /
+   Select / Share. It opens where you press, and only one
+   message can open it at a time. */
+const ICON_REPLY =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>';
+const ICON_MENU_COPY =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+const ICON_SELECT =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" stroke-dasharray="4 3"/><path d="M9 9h6v6H9z"/></svg>';
+const ICON_SHARE =
+  '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
+
+let menuTarget = null; /* { text, el } for the reply the menu is open on */
+const msgMenu = document.createElement("div");
+msgMenu.className = "msg-menu";
+msgMenu.hidden = true;
+msgMenu.innerHTML =
+  '<button type="button" data-action="reply">' + ICON_REPLY + '<span>Reply</span></button>' +
+  '<button type="button" data-action="copy">' + ICON_MENU_COPY + '<span>Copy</span></button>' +
+  '<button type="button" data-action="select">' + ICON_SELECT + '<span>Select</span></button>' +
+  '<button type="button" data-action="share">' + ICON_SHARE + '<span>Share</span></button>';
+document.body.appendChild(msgMenu);
+
+function closeMsgMenu() {
+  msgMenu.hidden = true;
+  menuTarget = null;
+}
+
+function openMsgMenu(x, y, target) {
+  menuTarget = target;
+  msgMenu.hidden = false;
+  /* Measure first, then keep the whole card inside the screen. */
+  const w = msgMenu.offsetWidth;
+  const h = msgMenu.offsetHeight;
+  msgMenu.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + "px";
+  msgMenu.style.top = Math.max(8, Math.min(y, window.innerHeight - h - 8)) + "px";
+}
+
+msgMenu.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button");
+  if (!btn || !menuTarget) return;
+  const action = btn.dataset.action;
+  const { text, el } = menuTarget;
+  const label = btn.querySelector("span");
+  if (action === "copy") {
+    const ok = await copyText(text);
+    if (ok) {
+      label.textContent = "Copied";
+      setTimeout(() => {
+        label.textContent = "Copy";
+        closeMsgMenu();
+      }, 700);
+      return;
+    }
+    closeMsgMenu();
+  } else if (action === "select") {
+    /* Highlight the whole reply, so the phone's own handles appear. */
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    sel.addRange(range);
+    closeMsgMenu();
+  } else if (action === "share") {
+    closeMsgMenu();
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+      } catch (err) {}
+    } else {
+      await copyText(text);
+    }
+  } else if (action === "reply") {
+    /* Reply here means ask a follow-up: jump to the composer. */
+    closeMsgMenu();
+    input.focus();
+  }
+});
+
+document.addEventListener("click", (e) => {
+  if (!msgMenu.hidden && !msgMenu.contains(e.target)) closeMsgMenu();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeMsgMenu();
+});
+
 function addMessage(text, who) {
   const el = document.createElement("div");
   el.className = "msg " + who;
   if (who === "bot") {
     el.innerHTML = renderMarkdown(text);
-    const copyBtn = document.createElement("button");
-    copyBtn.type = "button";
-    copyBtn.className = "copy-btn";
-    copyBtn.setAttribute("aria-label", "Copy response");
-    copyBtn.title = "Copy response";
-    copyBtn.textContent = "copy";
-    copyBtn.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      const ok = await copyText(text);
-      if (!ok) return;
-      copyBtn.classList.add("copied");
-      copyBtn.textContent = "copied";
-      copyBtn.setAttribute("aria-label", "Copied");
-      setTimeout(() => {
-        copyBtn.classList.remove("copied");
-        copyBtn.textContent = "copy";
-        copyBtn.setAttribute("aria-label", "Copy response");
-        el.classList.remove("show-copy");
-      }, 1500);
-    });
-    el.appendChild(copyBtn);
 
-    /* Copy only shows when the user asks for it: a tap / click on
-       the reply toggles it, a press-and-hold shows it. Tapping a
-       link inside the reply still follows the link. */
+    /* The menu opens where you press: a tap / click toggles it,
+       a press-and-hold (or right-click) opens it at that point.
+       Tapping a link inside the reply still follows the link. */
     let justLongPressed = false;
     let pressTimer = null;
+    let pressX = 0;
+    let pressY = 0;
     el.addEventListener("click", (e) => {
       if (e.target.closest("a")) return;
       if (justLongPressed) {
         justLongPressed = false;
         return;
       }
-      document
-        .querySelectorAll(".msg.bot.show-copy")
-        .forEach((m) => { if (m !== el) m.classList.remove("show-copy"); });
-      el.classList.toggle("show-copy");
+      e.stopPropagation();
+      if (!msgMenu.hidden && menuTarget && menuTarget.el === el) {
+        closeMsgMenu();
+      } else {
+        openMsgMenu(e.clientX, e.clientY, { text, el });
+      }
     });
-    el.addEventListener("touchstart", () => {
+    el.addEventListener("touchstart", (e) => {
+      const t = e.touches[0];
+      pressX = t.clientX;
+      pressY = t.clientY;
       pressTimer = setTimeout(() => {
         justLongPressed = true;
-        el.classList.add("show-copy");
+        openMsgMenu(pressX, pressY, { text, el });
       }, 450);
     }, { passive: true });
     el.addEventListener("touchend", () => clearTimeout(pressTimer));
     el.addEventListener("touchmove", () => clearTimeout(pressTimer));
-    el.addEventListener("contextmenu", () => el.classList.add("show-copy"));
+    el.addEventListener("contextmenu", (e) => {
+      e.preventDefault();
+      openMsgMenu(e.clientX, e.clientY, { text, el });
+    });
   } else {
     el.textContent = text;
   }
