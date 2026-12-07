@@ -2,7 +2,7 @@ import os
 import time
 import requests
 from dotenv import load_dotenv
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_from_directory
 
 load_dotenv()
 
@@ -52,6 +52,18 @@ def landing():
 @app.route("/chat")
 def chat_page():
     return render_template("index.html")
+
+
+@app.route("/favicon.ico")
+def favicon():
+    # Browsers ask for /favicon.ico automatically, even though the
+    # site links to /static/favicon.svg. Serve that same SVG here
+    # so the request returns 200 instead of 404.
+    return send_from_directory(
+        os.path.join(app.root_path, "static"),
+        "favicon.svg",
+        mimetype="image/svg+xml",
+    )
 
 
 @app.route("/api/chat", methods=["POST"])
