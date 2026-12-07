@@ -125,7 +125,8 @@ function addMessage(text, who) {
     copyBtn.setAttribute("aria-label", "Copy response");
     copyBtn.title = "Copy response";
     copyBtn.innerHTML = ICON_COPY;
-    copyBtn.addEventListener("click", async () => {
+    copyBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
       const ok = await copyText(text);
       if (!ok) return;
       copyBtn.classList.add("copied");
@@ -135,9 +136,36 @@ function addMessage(text, who) {
         copyBtn.classList.remove("copied");
         copyBtn.innerHTML = ICON_COPY;
         copyBtn.setAttribute("aria-label", "Copy response");
+        el.classList.remove("show-copy");
       }, 1500);
     });
     el.appendChild(copyBtn);
+
+    /* Copy only shows when the user asks for it: a tap / click on
+       the reply toggles it, a press-and-hold shows it. Tapping a
+       link inside the reply still follows the link. */
+    let justLongPressed = false;
+    let pressTimer = null;
+    el.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      if (justLongPressed) {
+        justLongPressed = false;
+        return;
+      }
+      document
+        .querySelectorAll(".msg.bot.show-copy")
+        .forEach((m) => { if (m !== el) m.classList.remove("show-copy"); });
+      el.classList.toggle("show-copy");
+    });
+    el.addEventListener("touchstart", () => {
+      pressTimer = setTimeout(() => {
+        justLongPressed = true;
+        el.classList.add("show-copy");
+      }, 450);
+    }, { passive: true });
+    el.addEventListener("touchend", () => clearTimeout(pressTimer));
+    el.addEventListener("touchmove", () => clearTimeout(pressTimer));
+    el.addEventListener("contextmenu", () => el.classList.add("show-copy"));
   } else {
     el.textContent = text;
   }
