@@ -208,6 +208,9 @@ function renderAll() {
 function autoGrow() {
   input.style.height = "auto";
   input.style.height = Math.min(input.scrollHeight, 160) + "px";
+  /* Only show the scrollbar once the text is tall enough to
+     actually scroll — otherwise it sits there on an empty box. */
+  input.style.overflowY = input.scrollHeight > 160 ? "auto" : "hidden";
 }
 input.addEventListener("input", autoGrow);
 
@@ -224,6 +227,7 @@ async function send(text) {
   busy = true;
   input.value = "";
   input.style.height = "auto";
+  input.style.overflowY = "hidden";
   const typing = showTyping();
 
   try {
