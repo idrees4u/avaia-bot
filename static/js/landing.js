@@ -63,6 +63,13 @@ themeToggle.addEventListener("click", () => {
 });
 
 (function init() {
+  /* Thank-you marquee: remove it automatically after 24 hours. */
+  const thanks = document.getElementById("thanks-marquee");
+  if (thanks) {
+    const expires = Date.parse(thanks.dataset.expires || "");
+    if (!Number.isNaN(expires) && Date.now() >= expires) thanks.remove();
+  }
+
   let saved = null;
   try {
     saved = JSON.parse(localStorage.getItem(THEME_KEY));

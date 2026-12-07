@@ -314,6 +314,13 @@ themeToggle.addEventListener("click", () => {
 
 /* ---------- init ---------- */
 (function init() {
+  /* Thank-you marquee: remove it automatically after 24 hours. */
+  const thanks = document.getElementById("thanks-marquee");
+  if (thanks) {
+    const expires = Date.parse(thanks.dataset.expires || "");
+    if (!Number.isNaN(expires) && Date.now() >= expires) thanks.remove();
+  }
+
   const stored = load(CHATS_KEY, null);
 
   if (stored && Array.isArray(stored.chats)) {

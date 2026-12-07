@@ -44,6 +44,32 @@ button { font: inherit; color: inherit; }
 
 .accent { color: var(--brand-accent); }
 
+/* Thank-you marquee — 24-hour banner for Elizabeth Odugbesan. */
+.thanks-marquee {
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  padding: 7px 0;
+  white-space: nowrap;
+}
+.thanks-track {
+  display: inline-flex;
+  animation: thanks-scroll 26s linear infinite;
+  will-change: transform;
+}
+.thanks-track span { padding-right: 3rem; }
+.thanks-marquee:hover .thanks-track { animation-play-state: paused; }
+@keyframes thanks-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thanks-track { animation: none; }
+}
+
 /* Fine-tune each bot mark independently to match its surrounding text. */
 .bot-mark {
   vertical-align: -0.15em;

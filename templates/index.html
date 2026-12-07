@@ -18,9 +18,9 @@
   <meta name="twitter:image" content="https://avaia-bot.vercel.app/static/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 
-  <link rel="stylesheet" href="/static/css/style.css?v=13">
+  <link rel="stylesheet" href="/static/css/style.css?v=14">
   <script src="/static/js/markdown.js?v=6" defer></script>
-  <script src="/static/js/chat.js?v=10" defer></script>
+  <script src="/static/js/chat.js?v=11" defer></script>
 </head>
 <body>
   <div class="layout">
@@ -57,6 +57,15 @@
     <div id="overlay" class="overlay"></div>
 
     <div class="app">
+      <!-- Thank-you marquee for Elizabeth Odugbesan — shows for 24 hours,
+           until 2026-12-08 12:40 WAT. chat.js removes it automatically
+           after that time. -->
+      <div class="thanks-marquee" id="thanks-marquee" data-expires="2026-12-08T11:40:00Z" role="note">
+        <div class="thanks-track">
+          <span>Thank you, Elizabeth Odugbesan — for going through Avaia Bot, spotting what needed fixing, and helping make it better. We appreciate you!</span>
+          <span aria-hidden="true">Thank you, Elizabeth Odugbesan — for going through Avaia Bot, spotting what needed fixing, and helping make it better. We appreciate you!</span>
+        </div>
+      </div>
       <header class="topbar">
         <button id="open-side" class="icon-btn menu-btn" aria-label="Open menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>

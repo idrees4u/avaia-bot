@@ -18,11 +18,20 @@
   <meta name="twitter:image" content="https://avaia-bot.vercel.app/static/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 
-  <link rel="stylesheet" href="/static/css/style.css?v=7">
+  <link rel="stylesheet" href="/static/css/style.css?v=8">
   <link rel="stylesheet" href="/static/css/landing.css?v=6">
-  <script src="/static/js/landing.js?v=6" defer></script>
+  <script src="/static/js/landing.js?v=7" defer></script>
 </head>
 <body class="landing">
+  <!-- Thank-you marquee for Elizabeth Odugbesan — shows for 24 hours,
+       until 2026-12-08 12:40 WAT. landing.js removes it automatically
+       after that time. -->
+  <div class="thanks-marquee" id="thanks-marquee" data-expires="2026-12-08T11:40:00Z" role="note">
+    <div class="thanks-track">
+      <span>Thank you, Elizabeth Odugbesan — for going through Avaia Bot, spotting what needed fixing, and helping make it better. We appreciate you!</span>
+      <span aria-hidden="true">Thank you, Elizabeth Odugbesan — for going through Avaia Bot, spotting what needed fixing, and helping make it better. We appreciate you!</span>
+    </div>
+  </div>
   <header class="nav">
     <a class="brand" href="/">Avaia <span class="accent">Bot <svg class="bot-mark" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></svg></span></a>
     <div class="nav-actions">
