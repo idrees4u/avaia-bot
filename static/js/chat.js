@@ -124,6 +124,7 @@ const ICON_SHARE =
   '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
 
 let menuTarget = null; /* { text, el } for the reply the menu is open on */
+let lastMenuOpenAt = 0; /* so the tap that ends a long-press can't close it again */
 const msgMenu = document.createElement("div");
 msgMenu.className = "msg-menu";
 msgMenu.hidden = true;
@@ -141,6 +142,12 @@ function closeMsgMenu() {
 
 function openMsgMenu(x, y, target) {
   menuTarget = target;
+  lastMenuOpenAt = Date.now();
+  /* Clear any text the browser already highlighted while you
+     were holding, so its blue handles don't sit over the menu. */
+  try {
+    window.getSelection().removeAllRanges();
+  } catch (e) {}
   msgMenu.hidden = false;
   /* Measure first, then keep the whole card inside the screen. */
   const w = msgMenu.offsetWidth;
@@ -191,6 +198,7 @@ msgMenu.addEventListener("click", async (e) => {
 });
 
 document.addEventListener("click", (e) => {
+  if (Date.now() - lastMenuOpenAt < 600) return;
   if (!msgMenu.hidden && !msgMenu.contains(e.target)) closeMsgMenu();
 });
 document.addEventListener("keydown", (e) => {
@@ -203,39 +211,36 @@ function addMessage(text, who) {
   if (who === "bot") {
     el.innerHTML = renderMarkdown(text);
 
-    /* The menu opens where you press: a tap / click toggles it,
-       a press-and-hold (or right-click) opens it at that point.
-       Tapping a link inside the reply still follows the link. */
-    let justLongPressed = false;
+    /* The menu opens ONLY on a long press — a normal tap does
+       nothing, so it never pops up by accident. Hold for 2 seconds
+       (or right-click on desktop). While you are holding, the
+       reply can't be selected, so the phone's blue selection
+       handles don't appear over the menu. */
     let pressTimer = null;
     let pressX = 0;
     let pressY = 0;
-    el.addEventListener("click", (e) => {
-      if (e.target.closest("a")) return;
-      if (justLongPressed) {
-        justLongPressed = false;
-        return;
-      }
-      e.stopPropagation();
-      if (!msgMenu.hidden && menuTarget && menuTarget.el === el) {
-        closeMsgMenu();
-      } else {
-        openMsgMenu(e.clientX, e.clientY, { text, el });
-      }
-    });
     el.addEventListener("touchstart", (e) => {
       const t = e.touches[0];
       pressX = t.clientX;
       pressY = t.clientY;
+      el.classList.add("holding");
       pressTimer = setTimeout(() => {
-        justLongPressed = true;
+        el.classList.remove("holding");
         openMsgMenu(pressX, pressY, { text, el });
-      }, 450);
+      }, 2000);
     }, { passive: true });
-    el.addEventListener("touchend", () => clearTimeout(pressTimer));
-    el.addEventListener("touchmove", () => clearTimeout(pressTimer));
+    const cancelHold = () => {
+      clearTimeout(pressTimer);
+      el.classList.remove("holding");
+    };
+    el.addEventListener("touchend", cancelHold);
+    el.addEventListener("touchcancel", cancelHold);
+    el.addEventListener("touchmove", cancelHold);
     el.addEventListener("contextmenu", (e) => {
       e.preventDefault();
+      try {
+        window.getSelection().removeAllRanges();
+      } catch (err) {}
       openMsgMenu(e.clientX, e.clientY, { text, el });
     });
   } else {
