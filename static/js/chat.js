@@ -155,6 +155,16 @@ function renderAll() {
 }
 
 /* ---------- sending ---------- */
+/* The composer is a <textarea>, so Enter inserts a new line by
+   default — it never sends. Sending happens only from the send
+   button (form submit). The box grows with the text, up to
+   about 6 lines, then scrolls inside itself. */
+function autoGrow() {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight, 160) + "px";
+}
+input.addEventListener("input", autoGrow);
+
 async function send(text) {
   if (busy) return;
   const chat = activeChat();
@@ -167,6 +177,7 @@ async function send(text) {
 
   busy = true;
   input.value = "";
+  input.style.height = "auto";
   const typing = showTyping();
 
   try {

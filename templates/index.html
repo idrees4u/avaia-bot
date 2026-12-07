@@ -18,9 +18,9 @@
   <meta name="twitter:image" content="https://avaia-bot.vercel.app/static/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 
-  <link rel="stylesheet" href="/static/css/style.css?v=10">
+  <link rel="stylesheet" href="/static/css/style.css?v=11">
   <script src="/static/js/markdown.js?v=6" defer></script>
-  <script src="/static/js/chat.js?v=7" defer></script>
+  <script src="/static/js/chat.js?v=8" defer></script>
 </head>
 <body>
   <div class="layout">
@@ -78,7 +78,7 @@
       <main id="messages" class="messages" hidden></main>
 
       <form id="chat-form" class="composer">
-        <input id="input" type="text" placeholder="Type a message" autocomplete="off" required>
+        <textarea id="input" rows="1" placeholder="Type a message" autocomplete="off" required></textarea>
         <button type="submit" class="send" aria-label="Send">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
         </button>
